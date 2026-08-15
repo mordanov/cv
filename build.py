@@ -12,8 +12,12 @@ Drop your background image at assets/background.png (or update the
 url() in assets/style.css if you use a different name/format).
 """
 
+import os
 import re
+import sys
 import datetime
+import subprocess
+import tempfile
 from pathlib import Path
 
 import markdown
@@ -176,3 +180,61 @@ for key, val in replacements.items():
 out_file = OUTPUT / "index.html"
 out_file.write_text(html, encoding="utf-8")
 print(f"Built {out_file}")
+
+# ---------- PDF generation (requires WeasyPrint) ----------
+
+PDF_NAME = "Aleksandr-Mordanov-CV.pdf"
+PDF_FILE = OUTPUT / PDF_NAME
+
+try:
+    import importlib.util
+    if importlib.util.find_spec("weasyprint") is None:
+        raise ImportError("weasyprint not installed")
+
+    # Avatar: root-level ava.JPG / ava.jpg / ava.png
+    ava_candidates = [ROOT / "ava.JPG", ROOT / "ava.jpg", ROOT / "ava.png"]
+    ava_path = next((p for p in ava_candidates if p.exists()), None)
+    pdf_avatar_html = f'<img src="{ava_path.name}" alt="photo">' if ava_path else ""
+    pdf_avatar_class = "" if ava_path else "no-avatar"
+
+    pdf_template = (ROOT / "pdf_template.html").read_text(encoding="utf-8")
+    pdf_replacements = {
+        **replacements,
+        "{{ pdf_avatar_html }}": pdf_avatar_html,
+        "{{ pdf_avatar_class }}": pdf_avatar_class,
+    }
+    pdf_html = pdf_template
+    for key, val in pdf_replacements.items():
+        pdf_html = pdf_html.replace(key, val)
+
+    # Write rendered HTML to a temp file, then convert via WeasyPrint in a
+    # subprocess so DYLD_LIBRARY_PATH can be injected on macOS (Homebrew pango).
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".html", delete=False, encoding="utf-8") as fh:
+        fh.write(pdf_html)
+        tmp_html = fh.name
+
+    env = os.environ.copy()
+    brew_lib = "/opt/homebrew/lib"
+    if os.path.isdir(brew_lib):
+        existing = env.get("DYLD_LIBRARY_PATH", "")
+        env["DYLD_LIBRARY_PATH"] = f"{brew_lib}:{existing}" if existing else brew_lib
+
+    wp_script = (
+        "from weasyprint import HTML; "
+        f"HTML(filename={tmp_html!r}, base_url={str(ROOT)!r}).write_pdf({str(PDF_FILE)!r})"
+    )
+    result = subprocess.run(
+        [sys.executable, "-c", wp_script],
+        env=env, capture_output=True, text=True, timeout=120,
+    )
+    Path(tmp_html).unlink(missing_ok=True)
+
+    if result.returncode != 0:
+        print(f"PDF generation failed:\n{result.stderr[:600]}")
+    else:
+        print(f"Built {PDF_FILE}")
+
+except ImportError:
+    print("WeasyPrint not installed — skipping PDF (pip install weasyprint)")
+except Exception as exc:
+    print(f"PDF generation failed: {exc}")
