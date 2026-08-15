@@ -82,14 +82,14 @@ A ready-to-deploy CloudFormation template lives at
 **Required parameters:**
 
 | Parameter | Description |
-|---|---|
+| --- | --- |
 | `DomainName` | Apex domain (default: `aleksandr-mordanov.click`) |
 | `HostedZoneId` | Route53 hosted zone ID for the domain |
 
 **Required GitHub secrets for CI/CD:**
 
 | Secret | Value |
-|---|---|
+| --- | --- |
 | `AWS_ACCESS_KEY_ID` | IAM user access key with S3 + CloudFront permissions |
 | `AWS_SECRET_ACCESS_KEY` | Corresponding secret |
 

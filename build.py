@@ -127,11 +127,13 @@ project_html_parts = []
 for block in project_blocks:
     lines = block.strip().splitlines()
     name = lines[0].replace("### ", "").strip()
-    lang_match = re.search(r"`(.+?)`", lines[1])
+    body_lines = [l for l in lines[1:] if l.strip()]
+    meta_line = body_lines[0] if body_lines else ""
+    lang_match = re.search(r"`(.+?)`", meta_line)
     lang = lang_match.group(1) if lang_match else ""
-    link_match = re.search(r"\((https?://[^\s)]+)\)", lines[1])
+    link_match = re.search(r"\((https?://[^\s)]+)\)", meta_line)
     link = link_match.group(1) if link_match else "#"
-    desc = " ".join(lines[2:]).strip()
+    desc = " ".join(body_lines[1:]).strip()
     project_html_parts.append(f"""
     <a class="project-card" href="{link}" target="_blank" rel="noopener">
       <div class="project-head">
