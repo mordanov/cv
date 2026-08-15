@@ -124,6 +124,18 @@ a{ color: inherit; }
   50% { opacity: 0.35; }
 }
 
+.hero-avatar{
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 2px solid var(--accent-cyan);
+  box-shadow: 0 0 0 4px rgba(0, 229, 255, 0.12), 0 0 28px rgba(0, 229, 255, 0.18);
+  display: block;
+  margin: 0 auto 1.75rem;
+}
+
 .hero-name{
   font-family: var(--font-display);
   font-weight: 700;

@@ -149,6 +149,20 @@ for block in project_blocks:
 projects_html = "".join(project_html_parts)
 project_count = len(project_blocks)
 
+# ---------- avatar ----------
+
+_ava_candidates = [ROOT / "ava.JPG", ROOT / "ava.jpg", ROOT / "ava.png"]
+_ava_src = next((p for p in _ava_candidates if p.exists()), None)
+if _ava_src:
+    import shutil
+    shutil.copy2(_ava_src, OUTPUT / _ava_src.name)
+    hero_avatar_html = (
+        f'<img class="hero-avatar" src="{_ava_src.name}"'
+        f' alt="{about_meta.get("name", "Profile photo")}">'
+    )
+else:
+    hero_avatar_html = ""
+
 # ---------- assemble ----------
 
 template = (ROOT / "template.html").read_text(encoding="utf-8")
@@ -171,6 +185,7 @@ replacements = {
     "{{ projects_html }}": projects_html,
     "{{ project_count }}": str(project_count),
     "{{ year }}": str(datetime.date.today().year),
+    "{{ hero_avatar_html }}": hero_avatar_html,
 }
 
 html = template
