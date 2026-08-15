@@ -8,7 +8,7 @@ Usage:
     python3 build.py
 
 Edit the .md files in content/ and re-run to regenerate the site.
-Drop your background image at assets/background.jpg (or update the
+Drop your background image at assets/background.png (or update the
 url() in assets/style.css if you use a different name/format).
 """
 
