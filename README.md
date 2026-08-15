@@ -90,12 +90,16 @@ A ready-to-deploy CloudFormation template lives at
 
 | Secret | Value |
 | --- | --- |
-| `AWS_ACCESS_KEY_ID` | IAM user access key with S3 + CloudFront permissions |
+| `AWS_ACCESS_KEY_ID` | IAM user access key with S3 + CloudFront + CloudFormation permissions |
 | `AWS_SECRET_ACCESS_KEY` | Corresponding secret |
+| `HOSTED_ZONE_ID` | Route53 hosted zone ID for the domain (e.g. `Z0123456ABCDEFG`) |
 
-The pipeline reads the S3 bucket name and CloudFront distribution ID
-directly from the CloudFormation stack outputs, so no extra secrets
-are needed for those.
+The pipeline creates or updates the CloudFormation stack on every push to
+`main`, then reads the S3 bucket name and CloudFront distribution ID from
+the stack outputs — no extra secrets needed for those.
+
+> **First push to `main`** will take ~15 minutes while AWS provisions the
+> ACM certificate (DNS-validated via Route53) and the CloudFront distribution.
 
 The GitHub Actions pipeline (`.github/workflows/pipeline.yml`) runs on
 every push to `main`: lints markdown, builds the site, syncs `outputs/`
