@@ -1,216 +1,201 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aleksandr Mordanov — Lead Data Engineer</title>
-<meta name="description" content="Lead Data Engineer based in Málaga, Spain. Data platforms, pipelines, and pet projects.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aleksandr Mordanov — Data Platform Engineer / Architect</title>
+  <meta name="description" content="Data Platform Engineer / Architect based in Málaga, Spain. High-volume ingestion, governed data products, and production reliability.">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
-
-<div class="bg-layer"></div>
-<div class="bg-scrim"></div>
-<div class="bg-grid"></div>
-
-<header class="hero" id="top">
-  <div class="hero-inner">
-    <div class="status-line">
-      <span class="dot"></span>
-      <span class="mono">Open to new opportunities</span>
-      <span class="mono dim">// Málaga, Spain</span>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="hero">
+    <div class="hero-profile">
+      <div>
+        <p class="eyebrow">Málaga, Spain</p>
+        <h1>Aleksandr Mordanov</h1>
+        <p class="role">Data Platform Engineer / Architect</p>
+      </div>
+      <img class="hero-avatar" src="ava.JPG" alt="Aleksandr Mordanov">
     </div>
-
-    <img class="hero-avatar" src="ava.JPG" alt="Aleksandr Mordanov">
-
-    <h1 class="hero-name">Aleksandr Mordanov</h1>
-    <p class="hero-role">Lead Data Engineer</p>
-
-    <p class="hero-summary">Data platform engineer with two decades in software and the last five focused on data engineering — building streaming and batch pipelines, leading distributed teams, and shipping cloud-native systems on AWS, Azure, and GCP. Currently leading data platform development at EPAM Systems, previously built reporting and CRM systems at Sberbank. Ships side projects on GitHub in the gaps between — bots, pipelines, small tools that solve real problems.</p>
-
-    <div class="hero-links">
-      <a href="mailto:mordanov@gmail.com" class="link-chip">Email</a>
-      <a href="https://www.linkedin.com/in/aleksandr-mordanov-0610466a/" target="_blank" rel="noopener" class="link-chip">LinkedIn</a>
-      <a href="https://github.com/mordanov" target="_blank" rel="noopener" class="link-chip">GitHub</a>
-      <a href="Aleksandr-Mordanov-CV.pdf" download class="link-chip">Download CV</a>
+    <p class="summary">Data platform engineer and architect specializing in high-volume ingestion, governed data products, and production reliability. I design streaming and batch platforms on AWS and Databricks, define how teams measure reliability, and lead engineers who build and operate those platforms.</p>
+    <p class="availability">Open to new opportunities</p>
+    <div class="contact-links">
+      <a class="primary-link" href="Aleksandr-Mordanov-CV.pdf" download>Download CV (PDF)</a>
+      <a href="mailto:mordanov@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/aleksandr-mordanov-0610466a/">LinkedIn</a>
+      <a href="https://github.com/mordanov">GitHub</a>
     </div>
+    <p class="proof">
+      <span>JSON-to-Delta converter:</span>
+      <strong>30–40 TB/day</strong>
+      <strong>p95 2 minutes</strong>
+    </p>
+  </header>
 
-    <div class="stat-rail">
-      <div class="stat">
-        <span class="stat-value mono">20<span class="stat-unit">y</span></span>
-        <span class="stat-label">total experience</span>
-      </div>
-      <div class="stat-sep"></div>
-      <div class="stat">
-        <span class="stat-value mono">5<span class="stat-unit">y</span></span>
-        <span class="stat-label">data engineering</span>
-      </div>
-      <div class="stat-sep"></div>
-      <div class="stat">
-        <span class="stat-value mono">3</span>
-        <span class="stat-label">cloud certifications</span>
-      </div>
-      <div class="stat-sep"></div>
-      <div class="stat">
-        <span class="stat-value mono">6</span>
-        <span class="stat-label">public repos</span>
-      </div>
-    </div>
-  </div>
-  <div class="scroll-cue mono">scroll ↓</div>
-</header>
+  <nav aria-label="CV sections">
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#education">Education</a>
+    <a href="#projects">Projects</a>
+  </nav>
 
-<main>
-
-  <section class="panel" id="experience">
-    <h2 class="panel-title"><span class="mono tag">01</span> Experience</h2>
-    <div class="pipeline">
+  <main id="main">
+    <section id="experience">
+      <h2>Experience</h2>
       
-    <div class="pipeline-node">
-      <p class="pipeline-role">Lead Data Engineer</p>
-      <p class="pipeline-meta">EPAM Systems Spain S.L.</p>
-      <span class="pipeline-date mono">03/2019 — Present</span>
-      <p>· Málaga, Spain</p>
+    <article class="entry">
+      <h3>Lead Data Engineer</h3>
+      <p class="entry-meta">EPAM Systems Spain S.L. · Málaga, Spain</p>
+      <p class="entry-date">03/2019 — Present</p>
+      <h4>2026 · High-throughput JSON-to-Delta conversion</h4>
 <ul>
-<li>Leading a team of 4 engineers, owning SLA for a retail-domain data platform</li>
-<li>Building streaming and batch pipelines with PySpark; microservice and
-  monolith applications in Python and Java</li>
-<li>Design and code reviews across retail and life-science domains</li>
-<li>Monitoring and improving performance, scalability, and reliability</li>
-<li>Mentoring junior/mid engineers; running technical and project interviews</li>
+<li>Co-designed a shared converter to replace bespoke ingestion workflows.
+  The system processes 30–40 TB/day of compressed JSON across 6–7 million
+  files per day and supports schema versioning and evolution.</li>
+<li>Designed and implemented the observability and service-level objective
+  (SLO) measurement, including Grafana dashboards and alerts. From JSON
+  arrival in Amazon S3 to data availability in Delta tables, the converter
+  recorded a p95 of 2 minutes against an SLO of 20 minutes.</li>
+<li>Contributed to rollout and documentation. The converter uses a Go
+  parser, a Python Delta writer, and Databricks Unity Catalog for table access.</li>
 </ul>
-    </div>
-    <div class="pipeline-node">
-      <p class="pipeline-role">Senior Software Engineer</p>
-      <p class="pipeline-meta">Sberbank</p>
-      <span class="pipeline-date mono">11/2014 — 03/2019</span>
-      <p>· Moscow, Russia</p>
+<h4>2025 · Retail event data product</h4>
 <ul>
-<li>Analyzed requirements and built Java solutions for a call-center CRM</li>
-<li>Developed and integrated unified internal reporting services</li>
-<li>Coordinated with project managers on timelines and test planning</li>
-<li>Owned end-to-end testing for delivered features</li>
+<li>Designed a change data capture (CDC) architecture from mobile and web
+  event sourcing through the curated gold dataset on Databricks, Python,
+  and AWS.</li>
+<li>Used Slowly Changing Dimension Type 2 (SCD Type 2) to preserve historical
+  changes and pseudonymized personally identifiable information (PII) in
+  line with organizational data-handling policies.</li>
 </ul>
-    </div>
-    <div class="pipeline-node">
-      <p class="pipeline-role">Education</p>
-      <p class="pipeline-meta">Vyatka State University</p>
-      <span class="pipeline-date mono">05/2004</span>
-      <p>· Russia</p>
-<p>Associate of Science — Computer and Information Sciences</p>
-    </div>
-    </div>
-  </section>
-
-  <section class="panel" id="skills">
-    <h2 class="panel-title"><span class="mono tag">02</span> Skills</h2>
-    <div class="skills-grid">
-      
+<h4>Engineering leadership</h4>
+<ul>
+<li>Led four engineers and owned the service-level agreement (SLA) for a
+  retail data platform. Built streaming and batch pipelines with PySpark,
+  reviewed designs across retail and life sciences, and mentored engineers.</li>
+</ul>
+    </article>
+    <article class="entry">
+      <h3>Senior Software Engineer</h3>
+      <p class="entry-meta">Sberbank · Moscow, Russia</p>
+      <p class="entry-date">11/2014 — 03/2019</p>
+      <ul>
+<li>Built Java features for a call-center CRM and integrated shared internal
+  reporting services.</li>
+<li>Took features from requirements through end-to-end testing, coordinating
+  delivery and test planning with project managers.</li>
+</ul>
+    </article>
+    </section>
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills-grid">
     <div>
-      <h3>Core</h3>
-      <p>Data Engineering, Business Intelligence, Data Collection & Analysis, Engineering Management</p>
-    </div>
-    <div>
-      <h3>Languages & Frameworks</h3>
-      <p>Python (5y), Java (13y), PySpark</p>
+      <h3>Platform Architecture</h3>
+      <p>Streaming and batch ingestion, CDC, SCD Type 2, schema versioning and evolution, data governance, PII pseudonymization</p>
     </div>
     <div>
       <h3>Data & Orchestration</h3>
-      <p>Databricks, Airflow, Relational Databases</p>
+      <p>Databricks, Delta Lake, Unity Catalog, Apache Spark, PySpark, Airflow, relational databases</p>
     </div>
     <div>
-      <h3>Cloud</h3>
-      <p>AWS, Azure, Google Cloud Platform</p>
+      <h3>Languages</h3>
+      <p>Python, Java, Go</p>
     </div>
     <div>
-      <h3>Infrastructure & CI/CD</h3>
-      <p>Terraform, Jenkins, Kubernetes, Docker</p>
+      <h3>Reliability & Observability</h3>
+      <p>Service-level objectives, latency measurement, Grafana dashboards, alerting</p>
+    </div>
+    <div>
+      <h3>Cloud & Infrastructure</h3>
+      <p>AWS, Amazon S3, Azure, Google Cloud, Terraform, Kubernetes, Docker, Jenkins</p>
     </div>
     <div>
       <h3>Spoken Languages</h3>
-      <p>English — B2, Spanish — A2</p>
-    </div>
-    </div>
-  </section>
-
-  <section class="panel" id="certifications">
-    <h2 class="panel-title"><span class="mono tag">03</span> Certifications</h2>
-    <div class="cert-grid">
+      <p>English — C1, Spanish — A2</p>
+    </div></div>
+    </section>
+    <section id="certifications">
+      <h2>Certifications</h2>
       
     <div class="cert-card">
-      <h3>Amazon Web Services</h3>
-      <p>Developer Associate · Solutions Architect Associate · Data Analytics Specialty</p>
+      <h3>Earned in 2026</h3>
+      <ul>
+<li>Claude Certified Architect – Professional · 30 November 2026</li>
+<li>Claude Certified Architect – Foundations · 27 November 2026</li>
+<li>Databricks Certified Generative AI Engineer Associate · 14 November 2026</li>
+<li>AWS Certified AI Practitioner · 2 March 2026</li>
+</ul>
     </div>
     <div class="cert-card">
-      <h3>Microsoft Azure</h3>
-      <p>Data Engineer Associate · Developer Associate · AI Engineer Associate</p>
+      <h3>Previously earned</h3>
+      <ul>
+<li><strong>Amazon Web Services:</strong> Developer Associate, Solutions Architect Associate,
+  Data Analytics Specialty</li>
+<li><strong>Microsoft Azure:</strong> Data Engineer Associate, Developer Associate,
+  AI Engineer Associate</li>
+<li><strong>Google Cloud:</strong> Associate Cloud Engineer, Professional Data Engineer</li>
+</ul>
     </div>
-    <div class="cert-card">
-      <h3>Google Cloud Platform</h3>
-      <p>Associate Cloud Engineer · Professional Data Engineer</p>
-    </div>
-    </div>
-  </section>
+    </section>
+    <section id="education">
+      <h2>Education</h2>
+      <h3>Vyatka State University · Russia</h3><p class="entry-date">05/2004</p><p>Associate of Science — Computer and Information Sciences</p>
+    </section>
+    <section id="projects">
+      <h2>Featured Projects</h2>
+      <p class="muted">Personal projects for families, learners, and everyday tasks.</p>
+      <div class="project-grid">
+    <a class="project-card" href="https://github.com/mordanov/family_archive" target="_blank" rel="noopener">
+      <div class="project-head">
+        <h3 class="project-name">Family Archive</h3>
+        <p class="project-lang">React · TypeScript · FastAPI · PostgreSQL · S3</p>
+      </div>
+      <p class="project-desc">A private media library for families who want to organize and share photos, videos, and documents in one place. Supports resumable uploads, tagging, media previews, and share links, with companion Android apps for uploads and TV viewing.</p>
+    </a>
+    <a class="project-card" href="https://github.com/mordanov/math_racers" target="_blank" rel="noopener">
+      <div class="project-head">
+        <h3 class="project-name">Math Racers</h3>
+        <p class="project-lang">React · TypeScript · Python · FastAPI</p>
+      </div>
+      <p class="project-desc">A browser-based racing game that helps children ages 6–12 practice arithmetic. It generates exercises and runs races against computer opponents; parent tools help families follow progress.</p>
+    </a>
+    <a class="project-card" href="https://github.com/mordanov/solfeo-exercises" target="_blank" rel="noopener">
+      <div class="project-head">
+        <h3 class="project-name">Solfège Exercises</h3>
+        <p class="project-lang">React · TypeScript · FastAPI · PostgreSQL</p>
+      </div>
+      <p class="project-desc">A practice app for solfège students and the people assigning their exercises. Learners read sheet music, listen to recordings, and play a note-guessing game. Managers can publish exercises, review music recognition results, and track listening sessions.</p>
+    </a>
+    <a class="project-card" href="https://github.com/mordanov/label-system" target="_blank" rel="noopener">
+      <div class="project-head">
+        <h3 class="project-name">Label System</h3>
+        <p class="project-lang">React · FastAPI · PostgreSQL · Kotlin · BLE</p>
+      </div>
+      <p class="project-desc">A pantry and freezer inventory tool for households that need to find and label stored items. The web and Android apps support searchable inventory, Excel imports, customizable labels, and Bluetooth thermal printing.</p>
+    </a>
+    <a class="project-card" href="https://github.com/mordanov/portuguese-expenses" target="_blank" rel="noopener">
+      <div class="project-head">
+        <h3 class="project-name">Portuguese Expenses</h3>
+        <p class="project-lang">React · TypeScript · FastAPI · PostgreSQL</p>
+      </div>
+      <p class="project-desc">A shared-expense tracker for households that need to split purchases fairly. It extracts line items from receipt images and PDFs for review, allocates costs and discounts by item, and calculates balances between household members.</p>
+    </a>
+    <a class="project-card" href="https://github.com/mordanov/fuel-weather-bot" target="_blank" rel="noopener">
+      <div class="project-head">
+        <h3 class="project-name">Fuel & Weather Bot</h3>
+        <p class="project-lang">Python · Telegram Bot API · PostgreSQL · Open-Meteo</p>
+      </div>
+      <p class="project-desc">A Telegram bot for drivers and residents in Spain. It combines official fuel prices with weather data to find nearby stations, track price history, and provide local forecasts using each user's saved preferences.</p>
+    </a></div>
+    </section>
+  </main>
 
-  <section class="panel" id="projects">
-    <h2 class="panel-title"><span class="mono tag">04</span> Featured Projects</h2>
-    <p class="panel-sub mono dim">from <a href="https://github.com/mordanov" target="_blank" rel="noopener">github.com/mordanov</a></p>
-    <div class="project-grid">
-      
-    <a class="project-card" href="https://github.com/mordanov/anxious_news_bot" target="_blank" rel="noopener">
-      <div class="project-head">
-        <span class="project-name">anxious_news_bot</span>
-        <span class="project-lang mono">Python</span>
-      </div>
-      <p class="project-desc">Telegram bot that aggregates and filters news from verified sources across World, Russia, and Spain feeds.</p>
-    </a>
-    <a class="project-card" href="https://github.com/mordanov/MarkdownBookBuilder" target="_blank" rel="noopener">
-      <div class="project-head">
-        <span class="project-name">MarkdownBookBuilder</span>
-        <span class="project-lang mono">Python</span>
-      </div>
-      <p class="project-desc">TODO: one-line description — assembles markdown source files into a compiled book/document.</p>
-    </a>
-    <a class="project-card" href="https://github.com/mordanov/ase-ingestion-pipeline" target="_blank" rel="noopener">
-      <div class="project-head">
-        <span class="project-name">ase-ingestion-pipeline</span>
-        <span class="project-lang mono">Python</span>
-      </div>
-      <p class="project-desc">TODO: one-line description — data ingestion pipeline, paired with ase-event-simulator.</p>
-    </a>
-    <a class="project-card" href="https://github.com/mordanov/ase-event-simulator" target="_blank" rel="noopener">
-      <div class="project-head">
-        <span class="project-name">ase-event-simulator</span>
-        <span class="project-lang mono">Python</span>
-      </div>
-      <p class="project-desc">TODO: one-line description — synthetic event generator for pipeline testing.</p>
-    </a>
-    <a class="project-card" href="https://github.com/mordanov/dark-factory" target="_blank" rel="noopener">
-      <div class="project-head">
-        <span class="project-name">dark-factory</span>
-        <span class="project-lang mono">Python</span>
-      </div>
-      <p class="project-desc">TODO: one-line description.</p>
-    </a>
-    <a class="project-card" href="https://github.com/mordanov/travelsearch" target="_blank" rel="noopener">
-      <div class="project-head">
-        <span class="project-name">travelsearch</span>
-        <span class="project-lang mono">Python</span>
-      </div>
-      <p class="project-desc">TODO: one-line description.</p>
-    </a>
-    </div>
-  </section>
-
-</main>
-
-<footer class="footer">
-  <span class="mono dim">© 2026 Aleksandr Mordanov</span>
-  <a href="#top" class="mono back-top">↑ top</a>
-</footer>
-
+  <footer>
+    <span>© 2026 Aleksandr Mordanov</span>
+    <a href="#top">Back to top</a>
+  </footer>
 </body>
 </html>

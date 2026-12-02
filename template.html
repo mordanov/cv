@@ -1,105 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ name }} — {{ role }}</title>
-<meta name="description" content="{{ role }} based in {{ location }}. Data platforms, pipelines, and pet projects.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ name }} — {{ role }}</title>
+  <meta name="description" content="{{ role }} based in {{ location }}. High-volume ingestion, governed data products, and production reliability.">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
-
-<div class="bg-layer"></div>
-<div class="bg-scrim"></div>
-<div class="bg-grid"></div>
-
-<header class="hero" id="top">
-  <div class="hero-inner">
-    <div class="status-line">
-      <span class="dot"></span>
-      <span class="mono">{{ status }}</span>
-      <span class="mono dim">// {{ location }}</span>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="hero">
+    <div class="hero-profile">
+      <div>
+        <p class="eyebrow">{{ location }}</p>
+        <h1>{{ name }}</h1>
+        <p class="role">{{ role }}</p>
+      </div>
+      {{ hero_avatar_html }}
     </div>
-
-    {{ hero_avatar_html }}
-
-    <h1 class="hero-name">{{ name }}</h1>
-    <p class="hero-role">{{ role }}</p>
-
-    <p class="hero-summary">{{ about_body }}</p>
-
-    <div class="hero-links">
-      <a href="mailto:{{ email }}" class="link-chip">Email</a>
-      <a href="{{ linkedin }}" target="_blank" rel="noopener" class="link-chip">LinkedIn</a>
-      <a href="{{ github }}" target="_blank" rel="noopener" class="link-chip">GitHub</a>
-      <a href="Aleksandr-Mordanov-CV.pdf" download class="link-chip">Download CV</a>
+    <p class="summary">{{ about_body }}</p>
+    <p class="availability">{{ status }}</p>
+    <div class="contact-links">
+      <a class="primary-link" href="Aleksandr-Mordanov-CV.pdf" download>Download CV (PDF)</a>
+      <a href="mailto:{{ email }}">Email</a>
+      <a href="{{ linkedin }}">LinkedIn</a>
+      <a href="{{ github }}">GitHub</a>
     </div>
+    <p class="proof">
+      <span>JSON-to-Delta converter:</span>
+      <strong>{{ proof_volume }}</strong>
+      <strong>{{ proof_latency }}</strong>
+    </p>
+  </header>
 
-    <div class="stat-rail">
-      <div class="stat">
-        <span class="stat-value mono">{{ years_experience }}<span class="stat-unit">y</span></span>
-        <span class="stat-label">total experience</span>
-      </div>
-      <div class="stat-sep"></div>
-      <div class="stat">
-        <span class="stat-value mono">{{ years_data }}<span class="stat-unit">y</span></span>
-        <span class="stat-label">data engineering</span>
-      </div>
-      <div class="stat-sep"></div>
-      <div class="stat">
-        <span class="stat-value mono">{{ cert_count }}</span>
-        <span class="stat-label">cloud certifications</span>
-      </div>
-      <div class="stat-sep"></div>
-      <div class="stat">
-        <span class="stat-value mono">{{ project_count }}</span>
-        <span class="stat-label">public repos</span>
-      </div>
-    </div>
-  </div>
-  <div class="scroll-cue mono">scroll ↓</div>
-</header>
+  <nav aria-label="CV sections">
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#education">Education</a>
+    <a href="#projects">Projects</a>
+  </nav>
 
-<main>
-
-  <section class="panel" id="experience">
-    <h2 class="panel-title"><span class="mono tag">01</span> Experience</h2>
-    <div class="pipeline">
+  <main id="main">
+    <section id="experience">
+      <h2>Experience</h2>
       {{ experience_html }}
-    </div>
-  </section>
-
-  <section class="panel" id="skills">
-    <h2 class="panel-title"><span class="mono tag">02</span> Skills</h2>
-    <div class="skills-grid">
-      {{ skills_html }}
-    </div>
-  </section>
-
-  <section class="panel" id="certifications">
-    <h2 class="panel-title"><span class="mono tag">03</span> Certifications</h2>
-    <div class="cert-grid">
+    </section>
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills-grid">{{ skills_html }}</div>
+    </section>
+    <section id="certifications">
+      <h2>Certifications</h2>
       {{ certifications_html }}
-    </div>
-  </section>
+    </section>
+    <section id="education">
+      <h2>Education</h2>
+      {{ education_html }}
+    </section>
+    <section id="projects">
+      <h2>Featured Projects</h2>
+      <p class="muted">Personal projects for families, learners, and everyday tasks.</p>
+      <div class="project-grid">{{ projects_html }}</div>
+    </section>
+  </main>
 
-  <section class="panel" id="projects">
-    <h2 class="panel-title"><span class="mono tag">04</span> Featured Projects</h2>
-    <p class="panel-sub mono dim">from <a href="{{ github }}" target="_blank" rel="noopener">github.com/mordanov</a></p>
-    <div class="project-grid">
-      {{ projects_html }}
-    </div>
-  </section>
-
-</main>
-
-<footer class="footer">
-  <span class="mono dim">© {{ year }} {{ name }}</span>
-  <a href="#top" class="mono back-top">↑ top</a>
-</footer>
-
+  <footer>
+    <span>© {{ year }} {{ name }}</span>
+    <a href="#top">Back to top</a>
+  </footer>
 </body>
 </html>

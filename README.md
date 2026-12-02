@@ -1,58 +1,41 @@
 # Aleksandr Mordanov — CV site
 
-A static personal card site. Content lives in `content/*.md`;
-`build.py` assembles it into `outputs/index.html` using the template
-`template.html` + `assets/style.css`.
+A static CV and portfolio. `build.py` renders the Markdown in `content/`
+into `outputs/index.html` and a single-column PDF using `template.html`
+and `pdf_template.html`.
 
 ## Quick start
 
 ```bash
-pip install markdown --break-system-packages
+python3 -m pip install markdown weasyprint
 python3 build.py
+mkdir -p outputs/assets
+cp assets/style.css outputs/assets/
 ```
 
-Open `outputs/index.html` in a browser — or upload the entire `outputs/`
-folder (plus `assets/`) to any static host (GitHub Pages, Netlify, S3, a
-plain shared host — no server required).
+Open `outputs/index.html` in a browser or upload the bundled `outputs/`
+directory to a static host. WeasyPrint needs Pango on the build machine
+(`brew install pango` on macOS).
 
 ## How to edit content
 
 Edit the relevant `.md` file and re-run `python3 build.py`.
 
-- `content/about.md` — name, role, contacts, stats in the hero block
-  (frontmatter between `---`), plus the summary text
+- `content/about.md` — target role, contacts, portfolio URL, and headline
+  metrics in the frontmatter between `---`, followed by the shared summary
 - `content/experience.md` — work history; format: `## Role` /
-  `**Company**` / `` `dates` `` / bullet list
+  `**Company**` / `` `dates` `` / project headings and bullet lists.
+  Keep education under `## Education`
 - `content/skills.md` — sections `### Heading` + one-line skill list
-- `content/certifications.md` — sections `### Issuer` + cert list
+- `content/certifications.md` — sections with Markdown bullet lists
 - `content/projects.md` — sections `### repo-name`, second line
   `` `Language` `` + `[text](link)`, followed by a description
 
-`projects.md` has six selected repositories with `TODO:` placeholders —
-fill in a single line describing what each project does (GitHub API does not
-return a description when you haven't set one).
+The website shows all portfolio cards. The PDF uses the same CV text and
+links to the portfolio instead of duplicating the cards.
 
-## Background image (ultra-hi-tech style)
-
-Generate an image with any AI image tool and place it at
-`assets/background.png` (same filename — it will replace the current
-placeholder). Landscape orientation, 1920×1080 or higher works best.
-A dark or muted background reads better — the panels are semi-transparent
-(glass effect), not opaque.
-
-To use a different format (`.png`, `.webp`) change the path in
-`assets/style.css`, property `.bg-layer { background-image: url(...) }`.
-
-## Design
-
-- Fonts: Space Grotesk (headings), Inter (body), JetBrains Mono
-  (labels/dates/tags) — loaded from Google Fonts; for a fully offline
-  version you can self-host them.
-- Accent colours: cyan `#00e5ff` (data/status), amber `#ffb020`
-  (dates/role).
-- Signature element — a vertical "pipeline" line in the Experience block
-  (git-log / ETL-graph style), replacing a plain timeline.
-- Responsive layout and `prefers-reduced-motion` support included.
+Run `python3 -m unittest -v test_build` to check the generated documents.
+Install Poppler to enable the PDF text-extraction check.
 
 ## Deploy to GitHub Pages (fastest option)
 

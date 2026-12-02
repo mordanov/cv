@@ -1,29 +1,48 @@
-### anxious_news_bot
+### Family Archive
 
-`Python` · [github.com/mordanov/anxious_news_bot](https://github.com/mordanov/anxious_news_bot)
-Telegram bot that aggregates and filters news from verified sources across World, Russia, and Spain feeds.
+`React · TypeScript · FastAPI · PostgreSQL · S3` [GitHub](https://github.com/mordanov/family_archive)
 
-### MarkdownBookBuilder
+A private media library for families who want to organize and share photos,
+videos, and documents in one place. Supports resumable uploads, tagging, media
+previews, and share links, with companion Android apps for uploads and TV viewing.
 
-`Python` · [github.com/mordanov/MarkdownBookBuilder](https://github.com/mordanov/MarkdownBookBuilder)
-TODO: one-line description — assembles markdown source files into a compiled book/document.
+### Math Racers
 
-### ase-ingestion-pipeline
+`React · TypeScript · Python · FastAPI` [GitHub](https://github.com/mordanov/math_racers)
 
-`Python` · [github.com/mordanov/ase-ingestion-pipeline](https://github.com/mordanov/ase-ingestion-pipeline)
-TODO: one-line description — data ingestion pipeline, paired with ase-event-simulator.
+A browser-based racing game that helps children ages 6–12 practice arithmetic.
+It generates exercises and runs races against computer opponents; parent tools
+help families follow progress.
 
-### ase-event-simulator
+### Solfège Exercises
 
-`Python` · [github.com/mordanov/ase-event-simulator](https://github.com/mordanov/ase-event-simulator)
-TODO: one-line description — synthetic event generator for pipeline testing.
+`React · TypeScript · FastAPI · PostgreSQL` [GitHub](https://github.com/mordanov/solfeo-exercises)
 
-### dark-factory
+A practice app for solfège students and the people assigning their exercises.
+Learners read sheet music, listen to recordings, and play a note-guessing game.
+Managers can publish exercises, review music recognition results, and track
+listening sessions.
 
-`Python` · [github.com/mordanov/dark-factory](https://github.com/mordanov/dark-factory)
-TODO: one-line description.
+### Label System
 
-### travelsearch
+`React · FastAPI · PostgreSQL · Kotlin · BLE` [GitHub](https://github.com/mordanov/label-system)
 
-`Python` · [github.com/mordanov/travelsearch](https://github.com/mordanov/travelsearch)
-TODO: one-line description.
+A pantry and freezer inventory tool for households that need to find and label
+stored items. The web and Android apps support searchable inventory, Excel
+imports, customizable labels, and Bluetooth thermal printing.
+
+### Portuguese Expenses
+
+`React · TypeScript · FastAPI · PostgreSQL` [GitHub](https://github.com/mordanov/portuguese-expenses)
+
+A shared-expense tracker for households that need to split purchases fairly.
+It extracts line items from receipt images and PDFs for review, allocates costs
+and discounts by item, and calculates balances between household members.
+
+### Fuel & Weather Bot
+
+`Python · Telegram Bot API · PostgreSQL · Open-Meteo` [GitHub](https://github.com/mordanov/fuel-weather-bot)
+
+A Telegram bot for drivers and residents in Spain. It combines official fuel
+prices with weather data to find nearby stations, track price history, and
+provide local forecasts using each user's saved preferences.

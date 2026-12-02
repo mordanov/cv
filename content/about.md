@@ -1,19 +1,17 @@
 ---
 name: Aleksandr Mordanov
-role: Lead Data Engineer
+role: Data Platform Engineer / Architect
 location: Málaga, Spain
 email: mordanov@gmail.com
 linkedin: https://www.linkedin.com/in/aleksandr-mordanov-0610466a/
 github: https://github.com/mordanov
-years_experience: 20
-years_data: 5
+portfolio: https://aleksandr-mordanov.click/#projects
+proof_volume: 30–40 TB/day
+proof_latency: p95 2 minutes
 status: Open to new opportunities
 ---
 
-Data platform engineer with two decades in software and the last five focused
-on data engineering — building streaming and batch pipelines, leading
-distributed teams, and shipping cloud-native systems on AWS, Azure, and GCP.
-
-Currently leading data platform development at EPAM Systems, previously
-built reporting and CRM systems at Sberbank. Ships side projects on GitHub
-in the gaps between — bots, pipelines, small tools that solve real problems.
+Data platform engineer and architect specializing in high-volume ingestion,
+governed data products, and production reliability. I design streaming and
+batch platforms on AWS and Databricks, define how teams measure reliability,
+and lead engineers who build and operate those platforms.

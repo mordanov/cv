@@ -3,22 +3,42 @@
 **EPAM Systems Spain S.L.** · Málaga, Spain
 `03/2019 — Present`
 
-- Leading a team of 4 engineers, owning SLA for a retail-domain data platform
-- Building streaming and batch pipelines with PySpark; microservice and
-  monolith applications in Python and Java
-- Design and code reviews across retail and life-science domains
-- Monitoring and improving performance, scalability, and reliability
-- Mentoring junior/mid engineers; running technical and project interviews
+### 2026 · High-throughput JSON-to-Delta conversion
+
+- Co-designed a shared converter to replace bespoke ingestion workflows.
+  The system processes 30–40 TB/day of compressed JSON across 6–7 million
+  files per day and supports schema versioning and evolution.
+- Designed and implemented the observability and service-level objective
+  (SLO) measurement, including Grafana dashboards and alerts. From JSON
+  arrival in Amazon S3 to data availability in Delta tables, the converter
+  recorded a p95 of 2 minutes against an SLO of 20 minutes.
+- Contributed to rollout and documentation. The converter uses a Go
+  parser, a Python Delta writer, and Databricks Unity Catalog for table access.
+
+### 2025 · Retail event data product
+
+- Designed a change data capture (CDC) architecture from mobile and web
+  event sourcing through the curated gold dataset on Databricks, Python,
+  and AWS.
+- Used Slowly Changing Dimension Type 2 (SCD Type 2) to preserve historical
+  changes and pseudonymized personally identifiable information (PII) in
+  line with organizational data-handling policies.
+
+### Engineering leadership
+
+- Led four engineers and owned the service-level agreement (SLA) for a
+  retail data platform. Built streaming and batch pipelines with PySpark,
+  reviewed designs across retail and life sciences, and mentored engineers.
 
 ## Senior Software Engineer
 
 **Sberbank** · Moscow, Russia
 `11/2014 — 03/2019`
 
-- Analyzed requirements and built Java solutions for a call-center CRM
-- Developed and integrated unified internal reporting services
-- Coordinated with project managers on timelines and test planning
-- Owned end-to-end testing for delivered features
+- Built Java features for a call-center CRM and integrated shared internal
+  reporting services.
+- Took features from requirements through end-to-end testing, coordinating
+  delivery and test planning with project managers.
 
 ## Education
 
