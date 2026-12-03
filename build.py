@@ -14,6 +14,7 @@ import os
 import re
 import sys
 import datetime
+import hashlib
 import subprocess
 from pathlib import Path
 
@@ -185,14 +186,6 @@ replacements = {
     "{{ hero_avatar_html }}": hero_avatar_html,
 }
 
-html = template
-for key, val in replacements.items():
-    html = html.replace(key, val)
-
-out_file = OUTPUT / "index.html"
-out_file.write_text(html, encoding="utf-8")
-print(f"Built {out_file}")
-
 # ---------- PDF generation (requires WeasyPrint) ----------
 
 PDF_NAME = "Aleksandr-Mordanov-CV.pdf"
@@ -214,3 +207,23 @@ subprocess.run(
     input=pdf_html.encode("utf-8"), env=env, check=True, timeout=120,
 )
 print(f"Built {PDF_FILE}")
+
+# ---------- site ----------
+
+
+def content_version(path):
+    """The deploy caches non-HTML files as immutable, so their URLs must change with content."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+
+
+html = template
+for key, val in {
+    **replacements,
+    "{{ css_version }}": content_version(ROOT / "assets/style.css"),
+    "{{ pdf_version }}": content_version(PDF_FILE),
+}.items():
+    html = html.replace(key, val)
+
+out_file = OUTPUT / "index.html"
+out_file.write_text(html, encoding="utf-8")
+print(f"Built {out_file}")

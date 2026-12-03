@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aleksandr Mordanov — Data Platform Engineer / Architect</title>
   <meta name="description" content="Data Platform Engineer / Architect based in Málaga, Spain. High-volume ingestion, governed data products, and production reliability.">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=438e183dc9e3">
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem("theme")
+      || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  </script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -21,7 +25,7 @@
     <p class="summary">Data platform engineer and architect specializing in high-volume ingestion, governed data products, and production reliability. I design streaming and batch platforms on AWS and Databricks, define how teams measure reliability, and lead engineers who build and operate those platforms.</p>
     <p class="availability">Open to new opportunities</p>
     <div class="contact-links">
-      <a class="primary-link" href="Aleksandr-Mordanov-CV.pdf" download>Download CV (PDF)</a>
+      <a class="primary-link" href="Aleksandr-Mordanov-CV.pdf?v=a486b3256671" download>Download CV (PDF)</a>
       <a href="mailto:mordanov@gmail.com">Email</a>
       <a href="https://www.linkedin.com/in/aleksandr-mordanov-0610466a/">LinkedIn</a>
       <a href="https://github.com/mordanov">GitHub</a>
@@ -39,6 +43,7 @@
     <a href="#certifications">Certifications</a>
     <a href="#education">Education</a>
     <a href="#projects">Projects</a>
+    <button class="theme-toggle" type="button" hidden>Dark theme</button>
   </nav>
 
   <main id="main">
@@ -197,5 +202,23 @@
     <span>© 2026 Aleksandr Mordanov</span>
     <a href="#top">Back to top</a>
   </footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const toggle = document.querySelector(".theme-toggle");
+      const render = () => {
+        const dark = root.dataset.theme === "dark";
+        toggle.textContent = dark ? "Light theme" : "Dark theme";
+        toggle.setAttribute("aria-pressed", String(dark));
+      };
+      toggle.hidden = false;
+      render();
+      toggle.addEventListener("click", () => {
+        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+        localStorage.setItem("theme", root.dataset.theme);
+        render();
+      });
+    })();
+  </script>
 </body>
 </html>

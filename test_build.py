@@ -1,3 +1,5 @@
+import hashlib
+import re
 import shutil
 import subprocess
 import sys
@@ -17,21 +19,31 @@ class BuildTest(unittest.TestCase):
         shutil.copytree(ROOT / "content", root / "content")
         for name in ("build.py", "template.html", "pdf_template.html"):
             shutil.copyfile(ROOT / name, root / name)
+        shutil.copytree(ROOT / "assets", root / "assets")
         cls.build = subprocess.run(
             [sys.executable, str(root / "build.py")],
             capture_output=True, text=True, check=True,
         )
         cls.html = (root / "outputs/index.html").read_text(encoding="utf-8")
         cls.pdf = root / "outputs/Aleksandr-Mordanov-CV.pdf"
+        cls.css = root / "assets/style.css"
 
     def test_site_exposes_each_section_and_download(self):
-        self.assertIn('href="Aleksandr-Mordanov-CV.pdf" download', self.html)
+        self.assertRegex(self.html, r'href="Aleksandr-Mordanov-CV\.pdf\?v=\w+" download')
         for section in ("experience", "skills", "certifications", "education", "projects"):
             with self.subTest(section=section):
                 self.assertIn(f'href="#{section}"', self.html)
                 self.assertIn(f'id="{section}"', self.html)
         self.assertNotIn("TODO:", self.html)
         self.assertEqual(self.html.count('class="project-card"'), 6)
+
+    def test_cached_files_are_versioned_by_content(self):
+        # Deploy serves non-HTML files as immutable for a year, so URLs must change with content.
+        for path, prefix in ((self.css, "assets/style.css"), (self.pdf, "Aleksandr-Mordanov-CV.pdf")):
+            with self.subTest(file=prefix):
+                digest = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+                self.assertIn(f'{prefix}?v={digest}"', self.html)
+        self.assertIsNone(re.search(r'href="assets/style\.css"', self.html))
 
     @unittest.skipUnless(shutil.which("pdftotext"), "Poppler is required for PDF extraction")
     def test_pdf_extracts_in_reading_order(self):
