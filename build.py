@@ -88,6 +88,10 @@ for node in nodes:
     </article>""")
 experience_html = "".join(experience_html_parts)
 
+# ---------- ai-engineering.md ----------
+
+ai_engineering_html = md_to_html(read("ai-engineering.md"))
+
 # ---------- skills.md -> skills-grid ----------
 
 skills_raw = read("skills.md")
@@ -178,6 +182,7 @@ replacements = {
     "{{ proof_latency }}": about_meta.get("proof_latency", ""),
     "{{ about_body }}": about_body_plain,
     "{{ experience_html }}": experience_html,
+    "{{ ai_engineering_html }}": ai_engineering_html,
     "{{ skills_html }}": skills_html,
     "{{ certifications_html }}": certifications_html,
     "{{ projects_html }}": projects_html,

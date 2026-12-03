@@ -30,7 +30,7 @@ class BuildTest(unittest.TestCase):
 
     def test_site_exposes_each_section_and_download(self):
         self.assertRegex(self.html, r'href="Aleksandr-Mordanov-CV\.pdf\?v=\w+" download')
-        for section in ("experience", "skills", "certifications", "education", "projects"):
+        for section in ("experience", "ai-engineering", "skills", "certifications", "education", "projects"):
             with self.subTest(section=section):
                 self.assertIn(f'href="#{section}"', self.html)
                 self.assertIn(f'id="{section}"', self.html)
@@ -50,7 +50,7 @@ class BuildTest(unittest.TestCase):
         self.assertTrue(self.pdf.is_file(), self.build.stdout + self.build.stderr)
         self.assertLess(self.pdf.stat().st_size, 2_500_000)
         text = subprocess.check_output(["pdftotext", str(self.pdf), "-"], text=True)
-        headings = ["Summary", "Experience", "Skills", "Certifications", "Education", "Portfolio"]
+        headings = ["Summary", "Experience", "AI-Assisted Engineering", "Skills", "Certifications", "Education", "Portfolio"]
         lines = [line.strip() for line in text.splitlines()]
         for heading in headings:
             self.assertIn(heading, lines)
@@ -63,6 +63,8 @@ class BuildTest(unittest.TestCase):
             self.assertRegex(version, r"6[–-]7\s+million")
             self.assertRegex(version, r"SLO of 20\s+minutes")
             self.assertIn("English — C1, Spanish — A2", version)
+            self.assertRegex(version, r"Spec-driven\s+development")
+            self.assertRegex(version, r"(?i)up\s+to\s+80%")
         self.assertNotIn("Family Archive", text)
 
 

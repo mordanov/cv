@@ -26,6 +26,8 @@ Edit the relevant `.md` file and re-run `python3 build.py`.
 - `content/experience.md` — work history; format: `## Role` /
   `**Company**` / `` `dates` `` / project headings and bullet lists.
   Keep education under `## Education`
+- `content/ai-engineering.md` — Markdown bullet list for the
+  AI-Assisted Engineering section
 - `content/skills.md` — sections `### Heading` + one-line skill list
 - `content/certifications.md` — sections with Markdown bullet lists
 - `content/projects.md` — sections `### repo-name`, second line
