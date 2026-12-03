@@ -11,4 +11,5 @@
   Data Analytics Specialty
 - **Microsoft Azure:** Data Engineer Associate, Developer Associate,
   AI Engineer Associate
-- **Google Cloud:** Associate Cloud Engineer, Professional Data Engineer
+- **Google Cloud:** Associate Cloud Engineer, Professional Data Engineer,
+  Professional Cloud Architect
