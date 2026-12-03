@@ -71,7 +71,7 @@ li + li { margin-top: .3rem; }
 .entry-meta { margin-bottom: 0; }
 .entry-date, .project-lang { font-size: .9rem; }
 
-.contact-links, .proof, nav, footer { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; }
+.contact-links, nav, footer { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; }
 .contact-links a, nav a { padding-block: .35rem; }
 .contact-links .primary-link {
   padding: .55rem .9rem;
@@ -83,14 +83,6 @@ li + li { margin-top: .3rem; }
 }
 .contact-links .primary-link:hover { text-decoration: underline; }
 
-.proof {
-  margin: 1.25rem 0 0;
-  padding: .65rem .9rem;
-  border: 1px solid var(--line);
-  border-radius: .4rem;
-  background: var(--surface);
-}
-.proof strong { color: var(--accent); }
 nav { padding: .55rem 0; border-top: 1px solid var(--line); }
 nav a { font-weight: 600; }
 main > section { padding: 1.8rem 0; border-top: 1px solid var(--line); }

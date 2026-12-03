@@ -21,8 +21,8 @@ directory to a static host. WeasyPrint needs Pango on the build machine
 
 Edit the relevant `.md` file and re-run `python3 build.py`.
 
-- `content/about.md` — target role, contacts, portfolio URL, and headline
-  metrics in the frontmatter between `---`, followed by the shared summary
+- `content/about.md` — target role, contacts, and portfolio URL in the
+  frontmatter between `---`, followed by the shared summary
 - `content/experience.md` — work history; format: `## Role` /
   `**Company**` / `` `dates` `` / project headings and bullet lists.
   Keep education under `## Education`

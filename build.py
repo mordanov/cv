@@ -178,8 +178,6 @@ replacements = {
     "{{ github_display }}": about_meta.get("github", "").removeprefix("https://").rstrip("/"),
     "{{ status }}": about_meta.get("status", ""),
     "{{ portfolio }}": about_meta.get("portfolio", ""),
-    "{{ proof_volume }}": about_meta.get("proof_volume", ""),
-    "{{ proof_latency }}": about_meta.get("proof_latency", ""),
     "{{ about_body }}": about_body_plain,
     "{{ experience_html }}": experience_html,
     "{{ ai_engineering_html }}": ai_engineering_html,

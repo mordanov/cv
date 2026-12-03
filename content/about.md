@@ -6,8 +6,6 @@ email: mordanov@gmail.com
 linkedin: https://www.linkedin.com/in/aleksandr-mordanov-0610466a/
 github: https://github.com/mordanov
 portfolio: https://aleksandr-mordanov.click/#projects
-proof_volume: 30–40 TB/day
-proof_latency: p95 2 minutes
 status: Open to new opportunities
 ---
 
