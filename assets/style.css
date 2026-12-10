@@ -134,3 +134,4 @@ footer { justify-content: space-between; padding: 1rem 0 2rem; border-top: 1px s
   .hero { padding-top: 3.5rem; }
 }
 .theme-toggle[hidden] { display: none; }
+@media print { .no-print { display: none; } }
