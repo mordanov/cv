@@ -176,6 +176,7 @@ replacements = {
     "{{ github }}": about_meta.get("github", ""),
     "{{ linkedin_display }}": about_meta.get("linkedin", "").removeprefix("https://www.").rstrip("/"),
     "{{ github_display }}": about_meta.get("github", "").removeprefix("https://").rstrip("/"),
+    "{{ credly }}": about_meta.get("credly", ""),
     "{{ status }}": about_meta.get("status", ""),
     "{{ portfolio }}": about_meta.get("portfolio", ""),
     "{{ about_body }}": about_body_plain,

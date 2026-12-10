@@ -5,6 +5,7 @@ location: Málaga, Spain
 email: mordanov@gmail.com
 linkedin: https://www.linkedin.com/in/aleksandr-mordanov-0610466a/
 github: https://github.com/mordanov
+credly: https://www.credly.com/users/aleksandr-mordanov.f739a8d5
 portfolio: https://aleksandr-mordanov.click/#projects
 status: Open to new opportunities
 ---
